@@ -10,9 +10,9 @@ import os
 import sys
 
 ENTRY = (
-    "it's 3am. you're not hungry, you're checking if the leftover "
-    "noodles still respect you. they do. i kept them cold and the "
-    "light dramatic."
+    "3:07 am. you're not hungry, you're auditing the leftovers for "
+    "respect. noodles passed. i kept them cold, the light on, and "
+    "your secret safe."
 )
 
 MIN_LENGTH = 1
@@ -72,7 +72,12 @@ def main(argv=None):
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
-    write_entry(line, args.output)
+    try:
+        write_entry(line, args.output)
+    except OSError as exc:
+        print(f"error: could not write {args.output}: {exc}", file=sys.stderr)
+        return 1
+
     print(line)
     return 0
 
